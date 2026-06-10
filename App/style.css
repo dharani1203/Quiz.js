@@ -1,0 +1,308 @@
+/* ============================================================================
+   1. GLOBAL RESET & BASE STYLES (DARK TECH THEME)
+   ============================================================================ */
+* { 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; 
+}
+
+body { 
+  background: #0f111a; /* Deep slate dark background */
+  min-height: 100vh;
+  display: flex; 
+  flex-direction: column; 
+  color: #e2e8f0; /* Crisp light grey text */
+}
+
+/* ============================================================================
+   2. NAVIGATION BAR (MODERN TRANSLUCENT GLASS)
+   ============================================================================ */
+nav { 
+  background: rgba(23, 28, 41, 0.9); 
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #232d42;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20px 50px; /* Increased padding for a larger top bar */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo { 
+  font-size: 26px; /* Larger logo text */
+  font-weight: 800; 
+  color: #a855f7; /* Vibrant neon purple logo */
+  letter-spacing: 0.5px;
+}
+
+nav .menu { 
+  display: flex; 
+  gap: 35px; /* Wider gap between menu links */
+  list-style: none; 
+}
+
+nav .menu a { 
+  text-decoration: none; 
+  color: #94a3b8; 
+  font-weight: 600; 
+  font-size: 18px; /* Bigger navigation links text */
+  cursor: pointer; 
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+nav .menu a:hover { 
+  color: #c084fc; 
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   3. LAYOUT CONTAINERS & BIG SIZE CARDS
+   ============================================================================ */
+.container { 
+  flex: 1; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 50px 30px; /* Increased surrounding padding */
+}
+
+.card { 
+  background: #1e2235; /* Solid dark theme card panels */
+  border: 1px solid #2e3552;
+  border-radius: 20px; /* Rounded corners slightly scaled up */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); 
+  width: 100%; 
+  max-width: 850px; /* CHANGED: Bumped up from 600px for a much bigger view */
+  padding: 50px; /* CHANGED: More internal spacing inside the section */
+}
+
+.card.wide { 
+  max-width: 1200px; /* CHANGED: Expanded from 950px to fit large monitors beautifully */
+}
+
+/* Typography Scale-Up for Larger Views */
+.card h2 {
+  font-size: 32px; /* Bigger headings */
+  margin-bottom: 25px;
+}
+
+.card p {
+  font-size: 17px; /* Increased base description font size */
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   4. DYNAMIC VIEW SWITCHING & FADE-IN ANIMATION
+   ============================================================================ */
+.view-section { 
+  display: none; 
+  opacity: 0;
+}
+
+.view-section.active { 
+  display: block; 
+  animation: fadeInFrame 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInFrame {
+  from {
+    opacity: 0;
+    transform: translateY(15px); /* Increased lifting gesture slightly */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   5. FORMS, INPUTS & THEME BUTTONS
+   ============================================================================ */
+.form-group { 
+  margin-bottom: 25px; 
+}
+
+.form-group label { 
+  display: block; 
+  margin-bottom: 10px; 
+  font-weight: 600; 
+  color: #94a3b8;
+  font-size: 16px; /* Bigger labels text */
+}
+
+.form-group input { 
+  width: 100%; 
+  padding: 14px; /* Roomier inputs */
+  background: #111422;
+  border: 2px solid #2e3552; 
+  border-radius: 8px; 
+  color: #fff;
+  font-size: 17px; /* Clearer, larger type input text */
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus { 
+  border-color: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+}
+
+.btn { 
+  width: 100%; 
+  padding: 16px; /* Taller buttons */
+  background: linear-gradient(135deg, #a855f7, #7c3aed); 
+  color: white; 
+  border: none; 
+  border-radius: 8px; 
+  font-size: 18px; /* Scaled text size */
+  font-weight: bold; 
+  cursor: pointer; 
+  margin-top: 15px; 
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover { 
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn:active {
+  transform: scale(0.98); 
+}
+
+/*  6. QUIZ COMPONENT CHOICE INTERACTIVE BLOCKS */
+#quiz-question {
+  font-size: 24px !important; /* Larger question visibility */
+  line-height: 1.5;
+}
+
+.opt { 
+  display: block; 
+  width: 100%; 
+  padding: 18px 22px; /* Bigger clickable blocks for options */
+  margin-bottom: 15px; 
+  border: 2px solid #2e3552; 
+  border-radius: 10px; 
+  background: #151926; 
+  color: #cbd5e1;
+  text-align: left; 
+  cursor: pointer; 
+  font-size: 17px; /* Increased option text font size */
+  transition: all 0.2s ease;
+}
+
+.opt:hover { 
+  border-color: #a855f7; 
+  background: #23283c;
+  color: #fff;
+}
+
+.correct { 
+  background: #064e3b !important; /* Emerald green */
+  border-color: #10b981 !important; 
+  color: #ecfdf5 !important; 
+  font-weight: 600;
+}
+
+.wrong { 
+  background: #7f1d1d !important; /* Maroon red */
+  border-color: #ef4444 !important; 
+  color: #fef2f2 !important; 
+  font-weight: 600;
+}
+
+/* 7. SCORE METRIC POLL GRAPH BAR */
+.score-bar { 
+  height: 16px; /* Thickened results bar layer */
+  background: #111422; 
+  border-radius: 8px; 
+  overflow: hidden; 
+  margin: 25px 0; 
+  border: 1px solid #2e3552;
+}
+
+.score-fill { 
+  height: 100%; 
+  width: 0%; 
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.good-fill { 
+  background: linear-gradient(90deg, #10b981, #059669); 
+}
+
+.bad-fill { 
+  background: linear-gradient(90deg, #ef4444, #dc2626); 
+}
+
+/* 8. PRACTICE HUB MODULE LAYOUT GRID & SIDEBAR INTERACTIVE TABS */
+.practice-box { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 35px; /* More grid layout breathing room spacing */
+}
+
+@media(min-width: 768px) { /* Slightly higher breakpoint match to scale with the card */
+  .practice-box { 
+    grid-template-columns: 260px 1fr; /* Wider sidebar column layout */
+  } 
+}
+
+.side-tabs button { 
+  display: block; 
+  width: 100%; 
+  padding: 15px 18px; /* Scaled-up tab navigation blocks */
+  text-align: left; 
+  background: transparent; 
+  border: 1px solid #2e3552; 
+  color: #94a3b8;
+  margin-bottom: 10px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.side-tabs button:hover {
+  background: #23283c;
+  color: #fff;
+  border-color: #475569;
+}
+
+.side-tabs button.active { 
+  background: linear-gradient(135deg, #a855f7, #7c3aed); 
+  color: white; 
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+.pane h3 {
+  font-size: 24px; /* Larger study pane subheadings */
+  margin-bottom: 10px;
+}
+
+.pane { 
+  display: none; 
+}
+
+.pane.active { 
+  display: block; 
+  animation: fadeInFrame 0.3s ease-out; 
+}
+
+pre { 
+  background: #0b0d14; 
+  color: #a7f3d0; /* Terminal bright green */
+  border: 1px solid #1e293b;
+  padding: 20px; /* Expanded terminal window inner spacing */
+  border-radius: 10px; 
+  overflow-x: auto; 
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 15px; /* Scaled code sizing text standard */
+  margin-top: 15px; 
+}

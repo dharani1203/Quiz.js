@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic JavaScript Quiz & Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo"><b>JavaScript</b></div>
+    <ul class="menu" id="nav-menu" style="display: none;">
+      <li><a onclick="showView('dashboard')">Home</a></li>
+      <li><a onclick="startQuiz()">Take Quiz</a></li>
+      <li><a onclick="showView('practice')">Practice Hub</a></li>
+      <li><a onclick="logout()" style="color: #dc3545;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    
+    <!-- View 1: Login / Signup -->
+    <div id="view-auth" class="card view-section active">
+      <h2 style="margin-bottom: 20px; text-align: center;">Welcome</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn">Log In / Register</button>
+      </form>
+    </div>
+
+    <!-- View 2: Dashboard -->
+    <div id="view-dashboard" class="card view-section">
+      <h2 style="margin-bottom: 10px;">Welcome Back!</h2>
+      <p style="color: #666; margin-bottom: 20px;">Pick what you want to do next:</p>
+      <button class="btn" onclick="startQuiz()">Start Quiz Challenge</button>
+      <button class="btn" style="background: #764ba2;" onclick="showView('practice')">Go to Practice Hub</button>
+    </div>
+
+    <!-- View 3: Quiz Panel -->
+    <div id="view-quiz" class="card view-section">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: bold;">
+        <span id="quiz-progress">Question 1 of 5</span>
+        <span id="quiz-score">Score: 0</span>
+      </div>
+      <h3 id="quiz-question" style="margin-bottom: 20px;">Question text goes here...</h3>
+      <div id="quiz-options"></div>
+      <button class="btn" id="next-btn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+    </div>
+
+    <!-- View 4: Results Screen -->
+    <div id="view-result" class="card view-section">
+      <h2 style="text-align: center; margin-bottom: 15px;">Quiz Finished!</h2>
+      <p style="text-align: center; font-size: 18px;">Your Score: <span id="final-score" style="font-weight: bold;">0 / 5</span></p>
+      
+      <div class="score-bar">
+        <div id="score-fill-bar" class="score-fill"></div>
+      </div>
+      
+      <p id="result-message" style="text-align: center; margin-bottom: 20px; font-weight: 600;"></p>
+      <button class="btn" onclick="startQuiz()">Try Quiz Again</button>
+    </div>
+
+    <!-- View 5: Practice Panel -->
+    <div id="view-practice" class="card wide view-section">
+      <h2 style="margin-bottom: 20px;">Basic JavaScript Core Topics</h2>
+      <div class="practice-box">
+        <div class="side-tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'p-datatypes')">Data Types</button>
+          <button class="tab-btn" onclick="openTab(event, 'p-loops')">Loops & Conditions</button>
+          <button class="tab-btn" onclick="openTab(event, 'p-functions')">Functions</button>
+          <button class="tab-btn" onclick="openTab(event, 'p-dom')">DOM & Storage</button>
+          <button class="tab-btn" onclick="openTab(event, 'p-async')">Async & Promises</button>
+        </div>
+        
+        <div class="tab-content">
+          <div id="p-datatypes" class="pane active">
+            <h3>Variables and Data Types</h3>
+            <p style="margin: 10px 0; color:#555;">JavaScript variables can hold numbers, text strings, objects, and more.</p>
+            <pre><code>let name = "Sam"; // String
+let score = 100;   // Number
+let isReady = true; // Boolean</code></pre>
+          </div>
+
+          <div id="p-loops" class="pane">
+            <h3>Conditions & Loops</h3>
+            <p style="margin: 10px 0; color:#555;">Use 'if' statements to make decisions and 'for' loops to repeat actions.</p>
+            <pre><code>if (score >= 50) {
+  console.log("Passed!");
+}
+
+for (let i = 0; i < 3; i++) {
+  console.log("Count is: " + i);
+}</code></pre>
+          </div>
+
+          <div id="p-functions" class="pane">
+            <h3>Basic Functions</h3>
+            <p style="margin: 10px 0; color:#555;">Functions let you store a block of code to reuse later.</p>
+            <pre><code>function greetUser(username) {
+  return "Hello " + username;
+}
+
+let codeResult = greetUser("Alex");
+console.log(codeResult); // Logs: Hello Alex</code></pre>
+          </div>
+
+          <div id="p-dom" class="pane">
+            <h3>DOM Elements & Storage</h3>
+            <p style="margin: 10px 0; color:#555;">The DOM lets you alter webpage text content, and LocalStorage lets you save simple text items in the browser window parameters.</p>
+            <pre><code>// Changing web page text
+document.getElementById("title").textContent = "New Text";
+
+// Saving a text item to browser memory
+localStorage.setItem("username", "Alex77");</code></pre>
+          </div>
+
+          <div id="p-async" class="pane">
+            <h3>Promises & Fetch API</h3>
+            <p style="margin: 10px 0; color:#555;">Asynchronous code allows you to fetch external server data without locking up the webpage view layout rules.</p>
+            <pre><code>// Basic Fetch request loop
+fetch('https://jsonplaceholder.typicode.com/todos/1')
+  .then(response => response.json())
+  .then(data => console.log(data));</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
